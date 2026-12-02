@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:#222;font-family:Arial,sans-serif}
+header{height:58px;background:white;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:bold;color:#8b35ce}
+header button{border:0;background:none;font-size:23px}
+.container{max-width:550px;margin:auto;padding-bottom:65px}
+.stories{display:flex;gap:15px;overflow-x:auto;background:white;padding:15px;border-bottom:1px solid #ddd}
+.story{text-align:center;min-width:65px;font-size:12px}
+.story img{width:58px;height:58px;border-radius:50%;object-fit:cover;padding:3px;border:3px solid #b13bdb}
+.post{background:white;margin:12px 0;border-bottom:1px solid #ddd}
+.user{display:flex;align-items:center;gap:10px;padding:12px}
+.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.username{font-weight:bold;flex:1}
+.postimg{width:100%;max-height:600px;object-fit:cover;display:block}
+.actions{display:flex;gap:18px;padding:12px;font-size:25px}
+.actions button{border:0;background:none;font-size:25px;padding:0}
+.like.active{color:#ed315c}
+.caption{padding:0 13px 15px;font-size:14px}
+.caption b{margin-right:5px}
+nav{position:fixed;bottom:0;left:0;right:0;height:55px;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:5}
+nav button{border:0;background:none;font-size:23px}
+.panel{display:none;padding:25px 15px}
+.panel.active{display:block}
+#feed.active{display:block}
+.profile{text-align:center}
+.profile img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+.stats{display:flex;justify-content:space-around;margin:25px 0}
+.stats b{display:block;font-size:19px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+.primary{background:#8b35ce;color:white;border:0;padding:13px;border-radius:8px;width:100%;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MySocial</div>
+<div>
+<button onclick="addPost()">＋</button>
+<button onclick="show('profile')">♡</button>
+</div>
+</header>
+
+<div class="container">
+
+<section id="feed" class="active">
+<div class="stories">
+<div class="story"><img src="https://i.pravatar.cc/100?img=12"><p>Your story</p></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=5"><p>Rahul</p></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=9"><p>Priya</p></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=15"><p>Aman</p></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=20"><p>Neha</p></div>
+</div>
+
+<div id="posts">
+<article class="post">
+<div class="user">
+<img class="avatar" src="https://i.pravatar.cc/100?img=12">
+<span class="username">prince_official</span> ⋮
+</div>
+<img class="postimg" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900">
+<div class="actions">
+<button class="like" onclick="like(this)">♡</button>
+<button onclick="comment()">♧</button>
+<button onclick="share()">➤</button>
+<button style="margin-left:auto" onclick="alert('Post saved!')">♧</button>
+</div>
+<div class="caption"><b>prince_official</b> Beautiful moments ✨<br><br><span class="likes">120 likes</span></div>
+</article>
+
+<article class="post">
+<div class="user">
+<img class="avatar" src="https://i.pravatar.cc/100?img=5">
+<span class="username">rahul_123</span> ⋮
+</div>
+<img class="postimg" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900">
+<div class="actions">
+<button class="like" onclick="like(this)">♡</button>
+<button onclick="comment()">♧</button>
+<button onclick="share()">➤</button>
+<button style="margin-left:auto" onclick="alert('Post saved!')">♧</button>
+</div>
+<div class="caption"><b>rahul_123</b> Nature is beautiful 🌿<br><br><span class="likes">85 likes</span></div>
+</article>
+</div>
+</section>
+
+<section id="search" class="panel">
+<h2>Explore</h2>
+<input placeholder="Search people and posts...">
+<p>Discover new people on MySocial 🔎</p>
+</section>
+
+<section id="create" class="panel">
+<h2>Create Post</h2>
+<input id="postuser" placeholder="Your username" value="prince_official">
+<input id="posturl" placeholder="Image URL (https://...)">
+<textarea id="postcaption" placeholder="Write a caption..."></textarea>
+<button class="primary" onclick="publish()">Share Post</button>
+</section>
+
+<section id="reels" class="panel">
+<h2>MySocial Videos</h2>
+<p>Short videos are coming soon! 🎬</p>
+</section>
+
+<section id="profile" class="panel profile">
+<img src="https://i.pravatar.cc/150?img=12">
+<h2>prince_official</h2>
+<p>Welcome to my MySocial profile ✨</p>
+<div class="stats">
+<div><b id="postcount">2</b>Posts</div>
+<div><b>250</b>Followers</div>
+<div><b>180</b>Following</div>
+</div>
+<button class="primary" onclick="alert('Profile editing coming soon!')">Edit Profile</button>
+</section>
+
+</div>
+
+<nav>
+<button onclick="show('feed')">⌂</button>
+<button onclick="show('search')">⌕</button>
+<button onclick="show('create')">＋</button>
+<button onclick="show('reels')">▷</button>
+<button onclick="show('profile')">◉</button>
+</nav>
+
+<script>
+function show(id){
+document.querySelectorAll('.container>section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function like(btn){
+btn.classList.toggle('active');
+btn.innerText=btn.classList.contains('active')?'♥':'♡';
+let count=btn.closest('.post').querySelector('.likes');
+let n=parseInt(count.innerText);
+count.innerText=(btn.classList.contains('active')?n+1:n-1)+' likes';
+}
+function comment(){
+let c=prompt('Write your comment:');
+if(c) alert('Comment added: '+c);
+}
+function share(){
+if(navigator.share){
+navigator.share({title:'MySocial',text:'Check out this post!'});
+}else{
+alert('Share this post with your friends!');
+}
+}
+function addPost(){
+show('create');
+}
+function publish(){
+let user=document.getElementById('postuser').value.trim();
+let url=document.getElementById('posturl').value.trim();
+let caption=document.getElementById('postcaption').value.trim();
+if(!user||!url){alert('Enter username and image URL');return}
+if(!url.startsWith('https://')){alert('Please enter a secure HTTPS image URL');return}
+let post=document.createElement('article');
+post.className='post';
+post.innerHTML=`
+<div class="user"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><span class="username"></span> ⋮</div>
+<img class="postimg">
+<div class="actions">
+<button class="like">♡</button>
+<button class="comment">♧</button>
+<button class="share">➤</button>
+</div>
+<div class="caption"><b></b> <span></span><br><br><span class="likes">0 likes</span></div>`;
+post.querySelector('.username').textContent=user;
+post.querySelector('.postimg').src=url;
+post.querySelector('.caption b').textContent=user;
+post.querySelector('.caption span').textContent=caption;
+post.querySelector('.like').onclick=function(){like(this)};
+post.querySelector('.comment').onclick=comment;
+post.querySelector('.share').onclick=share;
+document.getElementById('posts').prepend(post);
+document.getElementById('postcount').innerText++;
+document.getElementById('posturl').value='';
+document.getElementById('postcaption').value='';
+show('feed');
+alert('Your post is published!');
+}
+</script>
+</body>
+</html>
